@@ -1,8 +1,13 @@
 ---
+import '../styles/global.css';
+import Navigation from '../components/Navigation.astro';
+
+import Footer from '../components/Footer.astro';
+
 const pageTitle = "Blog Page";
 ---
 
-<html lang="en">
+<html lang="pt-BR">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -12,9 +17,7 @@ const pageTitle = "Blog Page";
 		<title>{pageTitle}</title>
     </head>        
     <body>
-        <a href="/">Início</a> |
-        <a href="/sobre/"> Sobre</a> |
-        <a href="/blog/"> Blog</a>
+        <Navigation />
     
         <h1>Meu Site Astro</h1>
         <h1>Meu Blog com Framework Astro</h1>
@@ -24,5 +27,6 @@ const pageTitle = "Blog Page";
             <li><a href="/posts/post-2/">Postagem 2</a></li>
             <li><a href="/posts/post-3/">Postagem 3</a></li>
          </ul>
+        <Footer /> 
     </body>
 </html>    

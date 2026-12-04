@@ -1,4 +1,9 @@
 ---
+import '../styles/global.css';
+import Navigation from '../components/Navigation.astro';
+
+import Footer from '../components/Footer.astro';
+
 const pageTitle = "Página Sobre";
 
 const identify = {
@@ -13,9 +18,13 @@ const skills = ["HTML", "CSS", "JavaScript", "React", "Astro", "Escrever Documen
 const happy = true;
 const finished = false;
 const goal = 3;
+
+const skillColor = "navy";
+const fontWeight = "bold";
+const textCase = "uppercase";
 ---
 
-<html lang="en">
+<html lang="pt-BR">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -23,11 +32,20 @@ const goal = 3;
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{pageTitle}</title>
+        <style define:vars={{skillColor, fontWeight, textCase}}>
+            h1 {
+                color: blue;
+                font-size: 3rem;
+            }
+            .skill {
+                color: var(--skillColor);
+                font-weight: var(--fontWeight);
+                text-transform: var(--textCase);
+            }
+        </style>
 	</head>
 	<body>
-        <a href="/">Início</a> |
-        <a href="/sobre/"> Sobre</a> |
-        <a href="/blog/"> Blog</a>
+        <Navigation />
 
         <h1>{pageTitle}</h1>
         <h2>... e meu novo site Astro!</h2>
@@ -50,7 +68,7 @@ const goal = 3;
             </ul>
             <p>Minhas habilidades são:</p>
             <ul>
-            {skills.map((habilidade) => <li>{habilidade}</li>)}
+                {skills.map((skill) => <li class="skill">{skill}</li>)}
             </ul>
         
             {happy && <p>Estou feliz em estar aprendendo Astro!</p>}
@@ -58,5 +76,6 @@ const goal = 3;
             {finished && <p>Eu terminei esse tutorial!</p>}
             
             {goal === 3 ? <p>Minha meta é terminar em 3 dias.</p> : <p>Minha meta não é em 3 dias.</p>}    
+        <Footer />        
 	</body>
 </html>
